@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianAI | Advanced Real-Time ML Fraud Detection</title>
+    <meta name="description" content="An industry-ready, real-time Machine Learning Fraud Detection System with glassmorphic visuals and cost-sensitive threshold optimization.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Vanilla CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Glow Elements in Background -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L3 7V12C3 17.55 7.05 22.38 12 24C16.95 22.38 21 17.55 21 12V7L12 2Z" fill="url(#brand-grad)" />
+                        <path d="M12 6L6 9.33V13C6 17.15 8.92 20.81 12 22C15.08 20.81 18 17.15 18 13V9.33L12 6Z" fill="#0A0A0C" />
+                        <path d="M10.5 15.5L8 13L9.4 11.6L10.5 12.7L14.6 8.6L16 10L10.5 15.5Z" fill="url(#brand-grad)" />
+                        <defs>
+                            <linearGradient id="brand-grad" x1="3" y1="2" x2="21" y2="24" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F43F5E" />
+                                <stop offset="1" stop-color="#8B5CF6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <h1>GuardianAI</h1>
+                    <span>Fraud Decision Hub</span>
+                </div>
+            </div>
+            
+            <nav class="app-nav">
+                <ul>
+                    <li class="active" id="nav-dashboard">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Dashboard
+                    </li>
+                    <li id="nav-sandbox">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                        ML Sandbox
+                    </li>
+                    <li id="nav-analytics">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                        Model Performance
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="system-status glass-panel">
+                <div class="status-indicator online"></div>
+                <div class="status-details">
+                    <p class="status-title">Model Status</p>
+                    <p class="status-desc" id="model-status-text">Hydrating...</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard View -->
+        <main class="app-main" id="view-dashboard-section">
+            <!-- Top Hero Stats Row -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel" id="stat-volume">
+                    <div class="stat-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div class="stat-value-container">
+                        <p class="stat-label">Total Audited Volume</p>
+                        <h3 class="stat-value" id="val-total-volume">$0.00</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel" id="stat-alerts">
+                    <div class="stat-icon icon-rose">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="stat-value-container">
+                        <p class="stat-label">Fraud Incidents Blocked</p>
+                        <h3 class="stat-value" id="val-fraud-count">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel animate-pulse-green" id="stat-savings">
+                    <div class="stat-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </div>
+                    <div class="stat-value-container">
+                        <p class="stat-label">Financial Loss Prevented</p>
+                        <h3 class="stat-value color-emerald" id="val-savings">$0.00</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel" id="stat-pr-auc">
+                    <div class="stat-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8l-4 4h8z"/></svg>
+                    </div>
+                    <div class="stat-value-container">
+                        <p class="stat-label">Model Precision-Recall AUC</p>
+                        <h3 class="stat-value" id="val-pr-auc">0.00%</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Columns (Streaming Feed & Core Metrics) -->
+            <div class="dashboard-columns">
+                <!-- Left: Real-Time Stream -->
+                <div class="column-left glass-panel">
+                    <div class="panel-header">
+                        <div class="panel-title-container">
+                            <span class="live-pulse"></span>
+                            <h2>Live Transaction Audits</h2>
+                        </div>
+                        <span class="badge" id="stream-rate-badge">Streaming Active</span>
+                    </div>
+                    
+                    <!-- Stream Container -->
+                    <div class="stream-container" id="stream-feed-list">
+                        <!-- Simulated Transactions will be inserted here dynamically -->
+                        <div class="stream-placeholder">
+                            <div class="loader"></div>
+                            <p>Connecting to Server-Sent Events simulator...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Active Alert Panel & Quick Explainer -->
+                <div class="column-right">
+                    <div class="panel-header glass-panel transparent-bg" style="margin-bottom: 1.5rem; padding: 1.5rem 1rem;">
+                        <h2>Recent High Risk Alerts</h2>
+                    </div>
+                    
+                    <div class="alert-stack" id="alert-stack-list">
+                        <!-- Fraud Alerts will be pinned here -->
+                        <div class="no-alerts glass-panel">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle color-emerald"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <p>No active fraud cases detected in the current session window.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Interactive ML Sandbox View -->
+        <main class="app-main hidden" id="view-sandbox-section">
+            <div class="sandbox-grid">
+                <!-- Left Column: Transaction Input Form -->
+                <div class="glass-panel" style="padding: 2rem;">
+                    <h2>Interactive Fraud Simulator</h2>
+                    <p class="subtitle">Manually customize details to trigger the live XGBoost model and inspect feature attributions.</p>
+                    
+                    <form id="sandbox-form" class="sandbox-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-amount">Transaction Amount ($)</label>
+                                <input type="number" id="input-amount" step="0.01" value="85.00" required>
+                                <span class="input-hint">Amount in USD</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-category">Merchant Category</label>
+                                <select id="input-category" required>
+                                    <option value="grocery" selected>Grocery</option>
+                                    <option value="gas">Gas Station</option>
+                                    <option value="food">Restaurant & Bar</option>
+                                    <option value="travel">Travel & Airlines</option>
+                                    <option value="entertainment">Entertainment</option>
+                                    <option value="electronics">Electronics Shop (High Risk)</option>
+                                    <option value="online_transfer">Digital Wallet Transfer (High Risk)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-distance">Distance from Home (km)</label>
+                                <input type="range" id="input-distance" min="1" max="5000" value="8" class="slider">
+                                <div class="slider-labels">
+                                    <span>Local (1km)</span>
+                                    <span id="label-distance-val">8 km</span>
+                                    <span>Global (5000km)</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-ratio">Spending Ratio (Current vs. Average)</label>
+                                <input type="range" id="input-ratio" min="0.1" max="15.0" step="0.1" value="1.0" class="slider">
+                                <div class="slider-labels">
+                                    <span>Under (0.1x)</span>
+                                    <span id="label-ratio-val">1.0x</span>
+                                    <span>Extreme (15.0x)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-time">Transaction Hour</label>
+                                <select id="input-time" required>
+                                    <option value="0">Midnight (00:00)</option>
+                                    <option value="3">Early Morning (03:00) (High Risk)</option>
+                                    <option value="8">Morning (08:00)</option>
+                                    <option value="13" selected>Afternoon (13:00)</option>
+                                    <option value="19">Evening (19:00)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-velocity">Transactions in Last 1 Hour</label>
+                                <select id="input-velocity" required>
+                                    <option value="1" selected>1 transaction</option>
+                                    <option value="2">2 transactions</option>
+                                    <option value="4">4 transactions (High Risk)</option>
+                                    <option value="8">8 transactions (Extreme Risk)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-timediff">Time Since Last Transaction (min)</label>
+                                <input type="number" id="input-timediff" value="180" min="1" required>
+                                <span class="input-hint">Duration in minutes</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-age">Cardholder Age (Years)</label>
+                                <input type="number" id="input-age" value="38" min="18" max="100" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-scan" id="btn-scan-transaction">
+                            <span class="scan-btn-text">Audit Transaction</span>
+                            <div class="scanner-laser"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Visual Verification & Explainability Panel -->
+                <div class="sandbox-results-panel">
+                    <!-- Dynamic Virtual Credit Card -->
+                    <div class="credit-card glass-panel" id="sandbox-card">
+                        <div class="card-glow"></div>
+                        <div class="card-header">
+                            <div class="card-chip"></div>
+                            <div class="card-brand">GuardianAI Secured</div>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-number">••••  ••••  ••••  8840</p>
+                            <div class="card-row">
+                                <div class="card-col">
+                                    <span class="card-label">CARDHOLDER</span>
+                                    <span class="card-val">DEMO ACCOUNT</span>
+                                </div>
+                                <div class="card-col align-right">
+                                    <span class="card-label">TRANSACTION AMT</span>
+                                    <span class="card-val" id="card-display-amt">$85.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Security Stamp overlay -->
+                        <div class="security-badge" id="card-security-badge">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            <span id="card-status-label">AUDITED SECURE</span>
+                        </div>
+                    </div>
+
+                    <!-- Risk Gauge Meter -->
+                    <div class="glass-panel risk-gauge-container">
+                        <h3>Model Probability Output</h3>
+                        <div class="gauge-meter">
+                            <div class="gauge-ring" id="gauge-risk-ring"></div>
+                            <div class="gauge-text">
+                                <span class="gauge-percent" id="sandbox-risk-score">0%</span>
+                                <span class="gauge-label">Fraud Probability</span>
+                            </div>
+                        </div>
+                        <div class="gauge-meta">
+                            <span>Cost-Optimized System Threshold: <strong id="sandbox-thresh-label">0.0%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Anomaly Reasoning Checklist -->
+                    <div class="glass-panel" style="flex: 1; min-height: 200px; padding: 1.5rem;">
+                        <h3>Signal Explainability Matrix</h3>
+                        <ul class="reasoning-list" id="sandbox-explanations">
+                            <li class="reason-empty">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                No suspicious behavioral indicators triggered for this transaction pattern.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Model Analytics View -->
+        <main class="app-main hidden" id="view-analytics-section">
+            <div class="analytics-grid">
+                <!-- Left: Chart 1 (Cost Curve) -->
+                <div class="glass-panel chart-container">
+                    <div class="chart-header">
+                        <h2>Business Decision Cost Threshold Optimization</h2>
+                        <p class="subtitle">Sweeping thresholds from 0.0 to 1.0 to find the minimum financial impact point.</p>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-cost-curve"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Chart 2 (Feature Importance) -->
+                <div class="glass-panel chart-container">
+                    <div class="chart-header">
+                        <h2>Model Feature Importance (SHAP/Gain)</h2>
+                        <p class="subtitle">Feature attribution rankings driving the XGBoost classifier's decisions.</p>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-feature-importance"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Table / MLOps details -->
+            <div class="glass-panel mlops-summary-panel">
+                <h2>GuardianAI Pipeline Blueprint</h2>
+                <div class="blueprint-grid">
+                    <div class="blueprint-item">
+                        <div class="blueprint-title">Training Chronology</div>
+                        <div class="blueprint-desc">80/20 sequential train-test split avoiding standard cross-validation information leaks in chronological sequences.</div>
+                    </div>
+                    <div class="blueprint-item">
+                        <div class="blueprint-title">Imbalance Strategy</div>
+                        <div class="blueprint-desc">Severe class imbalance mitigated utilizing synthetic profile seeds and calculated scale_pos_weight parameters in booster training.</div>
+                    </div>
+                    <div class="blueprint-item">
+                        <div class="blueprint-title">Optimization Metric</div>
+                        <div class="blueprint-desc">Precision-Recall AUC (PR-AUC) optimized to prioritize precision bounds rather than misleading ROC indices in highly skewed data distributions.</div>
+                    </div>
+                    <div class="blueprint-item">
+                        <div class="blueprint-title">Training-Serving Lock</div>
+                        <div class="blueprint-desc">In-memory rolling dictionaries map state identical to the expanding pandas pipeline to guarantee zero structural training-serving skew.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Vanilla Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

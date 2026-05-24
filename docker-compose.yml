@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  fraud-detection-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud_detection_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - PORT=8000
+      - ENV=production
+    restart: unless-stopped
